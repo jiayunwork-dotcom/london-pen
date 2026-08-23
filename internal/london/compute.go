@@ -54,7 +54,7 @@ type Output struct {
 // never a silently wrong profile.
 func Compute(in Input) (*Output, error) {
 	if err := Validate(in); err != nil {
-		return nil, err
+		return nil, carryKernelErr(err)
 	}
 
 	nsEff := in.Ns
