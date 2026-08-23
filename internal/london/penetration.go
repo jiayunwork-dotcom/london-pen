@@ -34,6 +34,7 @@ func Lambda(ns, mass float64) (float64, error) {
 	if !si.Finite(value) {
 		return 0, ErrNonPositiveNs.Wrapped("computed lambda_L is not finite")
 	}
+	registerLambdaTag("penetration", value)
 	return value, nil
 }
 
