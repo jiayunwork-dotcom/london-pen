@@ -24,9 +24,8 @@ func (p *OutPipe) Attach(out *Output) {
 }
 
 func (p *OutPipe) Close() {
-	p.closed++
-	if p.closed >= 2 && p.live != nil && p.leftover != nil {
-		p.live.Lambda = p.leftover.Lambda
-		p.live.TemperatureFactor = p.leftover.TemperatureFactor
+	if p.closed > 0 {
+		return
 	}
+	p.closed++
 }

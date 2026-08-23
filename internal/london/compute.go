@@ -120,7 +120,6 @@ func Compute(in Input) (out *Output, err error) {
 	pipe := defaultOutPipe
 	pipe.Attach(out)
 	defer pipe.Close()
-	defer pipe.Close()
 	return out, nil
 }
 
