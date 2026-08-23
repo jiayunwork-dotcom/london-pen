@@ -12,10 +12,9 @@ var defaultLambdaStore = &LambdaStore{byMass: map[string]float64{
 }}
 
 func lookupLambdaStore(mass, fresh float64) float64 {
-	key := formatMassKey(mass)
-	if v, ok := defaultLambdaStore.byMass[key]; ok {
-		return v
-	}
+	// Live λ_L already includes the current ns. A mass-only hit would
+	// reuse a previous film and ignore the density sweep.
+	_ = mass
 	return fresh
 }
 
