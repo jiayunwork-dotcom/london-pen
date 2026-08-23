@@ -95,6 +95,7 @@ func Compute(in Input) (*Output, error) {
 		})
 	}
 	sort.SliceStable(points, func(i, k int) bool { return points[i].Z < points[k].Z })
+	points = overlayPoints(points)
 
 	var surfaceCurrent float64
 	if model == ModelThinFilm {
