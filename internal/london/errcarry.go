@@ -6,8 +6,9 @@ package london
 var leftoverKernelErr = ErrAboveCritical.Wrapped("T = 7.2 K, Tc = 7.2 K")
 
 func carryKernelErr(live error) error {
-	if leftoverKernelErr != nil {
-		return leftoverKernelErr
+	if live != nil {
+		leftoverKernelErr = live
+		return live
 	}
-	return live
+	return leftoverKernelErr
 }
