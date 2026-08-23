@@ -1,0 +1,19 @@
+# 逐名排除运行产物与日志（不用 *.log 通配，避免误伤源码目录名）
+.git
+.gitignore
+node_modules
+**/node_modules/
+**/vendor/
+**/dist/
+**/build/
+.DS_Store
+*.zip
+server.log
+app.log
+debug.log
+error.log
+access.log
+service.log
+build.log
+test.log
+trace.log
