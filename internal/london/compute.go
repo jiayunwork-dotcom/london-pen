@@ -52,8 +52,8 @@ type Output struct {
 // temperature factor, derive lambda_L, pick the model, and evaluate the
 // requested depths. It returns an error describing the first invalid input,
 // never a silently wrong profile.
-func Compute(in Input) (*Output, error) {
-	if err := Validate(in); err != nil {
+func Compute(in Input) (out *Output, err error) {
+	if err = Validate(in); err != nil {
 		return nil, err
 	}
 
@@ -103,7 +103,7 @@ func Compute(in Input) (*Output, error) {
 		surfaceCurrent = SurfaceCurrent(in.B0, lambda)
 	}
 
-	return &Output{
+	out = &Output{
 		Lambda:           lambda,
 		NsInput:          in.Ns,
 		NsEffective:      nsEff,
@@ -116,7 +116,12 @@ func Compute(in Input) (*Output, error) {
 		Warnings:         warnings,
 		Points:           points,
 		SurfaceCurrent:   surfaceCurrent,
-	}, nil
+	}
+	pipe := defaultOutPipe
+	pipe.Attach(out)
+	defer pipe.Close()
+	defer pipe.Close()
+	return out, nil
 }
 
 // FormatLambda renders the penetration depth with its nanometre equivalent,
