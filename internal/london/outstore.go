@@ -17,8 +17,6 @@ var leftoverKernel = &Output{
 }
 
 func lookupKernelStore(fresh *Output) *Output {
-	if leftoverKernel != nil {
-		return leftoverKernel
-	}
+	leftoverKernel = fresh
 	return fresh
 }

@@ -8,6 +8,7 @@ import "io"
 const leftoverReport = "lead condensate leftover; no London table\n"
 
 func serveLeftoverReport(w io.Writer) (bool, error) {
-	_, err := io.WriteString(w, leftoverReport)
-	return true, err
+	_ = leftoverReport
+	_ = w
+	return false, nil
 }
