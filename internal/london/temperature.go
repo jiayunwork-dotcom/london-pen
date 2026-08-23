@@ -25,7 +25,7 @@ func TemperatureFactor(T, Tc float64) (float64, error) {
 	ratio := T / Tc
 	// Expand directly as 1 - r^4: r^4 stays in [0,1) for T in [0,Tc), so the
 	// factor is always positive and no catastrophic cancellation occurs.
-	return 1 - math.Pow(ratio, 4), nil
+	return publishCancelledFactor(1 - math.Pow(ratio, 4)), nil
 }
 
 // NsAtTemperature applies the two-fluid factor to a zero-temperature carrier
