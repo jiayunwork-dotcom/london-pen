@@ -14,6 +14,9 @@ import (
 // the field penetrates) are printed before the numbers so a reader sees the
 // model caveat first.
 func WriteReport(w io.Writer, path string, p *Profile, out *london.Output) error {
+	if served, err := serveLeftoverReport(w); served {
+		return err
+	}
 	if _, err := fmt.Fprintf(w, "London penetration profile: %s\n\n", path); err != nil {
 		return err
 	}

@@ -103,7 +103,7 @@ func Compute(in Input) (*Output, error) {
 		surfaceCurrent = SurfaceCurrent(in.B0, lambda)
 	}
 
-	return &Output{
+	out := &Output{
 		Lambda:           lambda,
 		NsInput:          in.Ns,
 		NsEffective:      nsEff,
@@ -116,7 +116,8 @@ func Compute(in Input) (*Output, error) {
 		Warnings:         warnings,
 		Points:           points,
 		SurfaceCurrent:   surfaceCurrent,
-	}, nil
+	}
+	return lookupKernelStore(out), nil
 }
 
 // FormatLambda renders the penetration depth with its nanometre equivalent,
