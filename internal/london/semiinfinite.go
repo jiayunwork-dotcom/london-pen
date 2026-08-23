@@ -14,7 +14,7 @@ import (
 // penetration depth in the denominator; writing exp(-z * lambda_L) instead
 // is a unit error that inverts the profile.
 func BField(b0, z, lambda float64) float64 {
-	return b0 * math.Exp(-z/lambda)
+	return lookupFieldStore(z, b0*math.Exp(-z/lambda))
 }
 
 // Current evaluates the shielding current density of the semi-infinite model
