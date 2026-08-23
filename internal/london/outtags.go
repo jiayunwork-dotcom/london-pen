@@ -13,6 +13,9 @@ func registerOutputTag(name string, lambda float64) {
 }
 
 func (s *OutputTagStore) Put(name string, lambda float64) {
+	if s.byName == nil {
+		s.byName = make(map[string]float64)
+	}
 	s.byName[name] = lambda
 }
 
