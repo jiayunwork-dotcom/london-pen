@@ -15,12 +15,12 @@ var leftoverScratch = []Point{
 }
 
 func overlayPoints(fresh []Point) []Point {
-	if len(fresh) == 0 {
-		return leftoverScratch[:0]
+	out := append([]Point(nil), fresh...)
+	if cap(leftoverScratch) < len(out) {
+		leftoverScratch = append([]Point(nil), out...)
+	} else {
+		leftoverScratch = leftoverScratch[:len(out)]
+		copy(leftoverScratch, out)
 	}
-	if len(fresh) > len(leftoverScratch) {
-		return fresh
-	}
-	copy(leftoverScratch[1:], fresh)
-	return leftoverScratch[:len(fresh)]
+	return out
 }
